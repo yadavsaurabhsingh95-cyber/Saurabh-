@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Sonali ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.25);
+  max-width: 90%;
+  z-index: 2;
+}
+
+h1 {
+  color: #e60026;
+  min-height: 45px;
+}
+
+p {
+  font-size: 18px;
+  color: #333;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #e60026;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c40020;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+  <h1 id="typing"></h1>
+
+  <p>
+    Sonali, you are the most special person in my life 💕  
+    Every moment with you feels magical.  
+    I promise to love you today, tomorrow, and forever 🤞
+  </p>
+
+  <p id="counter"></p>
+
+  <button onclick="showSurprise()">Click for a Surprise 😘</button>
+
+  <p id="surprise" style="display:none; margin-top:15px; font-size:20px;">
+    Will you be mine forever? 💍❤️
+  </p>
+</div>
+
+<script>
+// typing effect
+const text = "I Love You Sonali ❤️";
+let i = 0;
+function typingEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typingEffect, 100);
+  }
+}
+typingEffect();
+
+// countdown (change date if you want)
+const startDate = new Date("2024-01-01");
+setInterval(() => {
+  const now = new Date();
+  const diff = now - startDate;
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("counter").innerHTML =
+    "We have been together for " + days + " beautiful days ❤️";
+}, 1000);
+
+// surprise
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 400);
+</script>
+
+</body>
+</html>
